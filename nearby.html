@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Find Nearby — FarmLink</title>
+<link rel="stylesheet" href="shared.css">
+<link rel="stylesheet" href="nearby.css">
+</head>
+<body>
+<nav class="nav">
+  <a href="index.html" class="nav-logo"><div class="nav-logo-icon">🌾</div>FARMLINK</a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="weather.html">Weather & Prices</a></li>
+    <li><a href="chatbot.html">AI Assistant</a></li>
+    <li><a href="nearby.html" class="active">Find Nearby</a></li>
+    <li><a href="resources.html">Resources</a></li>
+  </ul>
+  <button class="nav-cta" onclick="location.href='chatbot.html'">LAUNCH AI →</button>
+</nav>
+
+<div class="page-hero" style="padding-bottom:30px;">
+  <div class="page-hero-bg"></div><div class="grid-overlay"></div>
+  <div class="page-hero-content">
+    <div class="page-tag"><span class="tag-dot"></span> MODULE 03 // LOCATION SERVICES</div>
+    <h1>FIND <span class="accent">NEARBY</span> SERVICES</h1>
+    <p>Locate agri-input shops and crop-selling markets near you using smart location filters and live availability data.</p>
+    <div class="hero-search-row">
+      <input class="input" id="searchInput" placeholder="Search shops, markets, items..." style="max-width:340px;" oninput="filterPlaces(this.value)">
+      <select class="select" id="radiusSelect" onchange="applyFilters()">
+        <option value="5">5 km radius</option>
+        <option value="10" selected>10 km radius</option>
+        <option value="20">20 km radius</option>
+        <option value="50">50 km radius</option>
+      </select>
+      <button class="btn btn-neon" onclick="locateMe()">📍 LOCATE ME</button>
+    </div>
+  </div>
+</div>
+
+<div class="nearby-layout">
+
+  <!-- MAP -->
+  <div class="map-panel">
+    <div class="map-canvas" id="mapCanvas">
+      <div class="map-grid-overlay"></div>
+      <!-- roads -->
+      <div class="road h" style="top:38%;"></div>
+      <div class="road h" style="top:64%;"></div>
+      <div class="road v" style="left:42%;"></div>
+      <div class="road v" style="left:72%;"></div>
+      <!-- user loc -->
+      <div class="user-marker" style="top:50%;left:46%;">
+        <div class="user-ring"></div>
+        <div class="user-ring r2"></div>
+        <div class="user-dot"></div>
+      </div>
+      <!-- radius ring -->
+      <div class="radius-ring" id="radiusRing" style="top:50%;left:46%;width:220px;height:220px;margin:-110px 0 0 -110px;"></div>
+      <!-- pins rendered by JS -->
+      <div class="map-legend">
+        <div class="leg-item"><div class="leg-dot" style="background:var(--amber)"></div><span>AGRI-SHOP</span></div>
+        <div class="leg-item"><div class="leg-dot" style="background:var(--teal)"></div><span>MARKET</span></div>
+        <div class="leg-item"><div class="leg-dot" style="background:var(--blue)"></div><span>YOU</span></div>
+      </div>
+      <div class="map-btns">
+        <button class="map-btn">+</button>
+        <button class="map-btn">−</button>
+        <button class="map-btn" onclick="locateMe()">◎</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- LIST PANEL -->
+  <div class="list-panel">
+    <div class="list-tabs">
+      <button class="list-tab active" id="tabShops" onclick="switchTab('shops',this)">
+        AGRI-SHOPS <span class="tab-count" id="shopCount">0</span>
+      </button>
+      <button class="list-tab" id="tabMarkets" onclick="switchTab('markets',this)">
+        MARKETS <span class="tab-count" id="mktCount">0</span>
+      </button>
+    </div>
+    <div class="filter-chips" id="filterChips"></div>
+    <div class="place-list" id="placeList"></div>
+  </div>
+
+</div>
+
+<!-- DETAIL DRAWER -->
+<div class="detail-drawer" id="detailDrawer">
+  <div class="detail-handle" onclick="closeDetail()"></div>
+  <button class="detail-close" onclick="closeDetail()">✕</button>
+  <div id="detailContent"></div>
+</div>
+<div class="drawer-overlay" id="drawerOverlay" onclick="closeDetail()"></div>
+
+<script src="nearby.js"></script>
+</body>
+</html>

@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FarmLink — AgriTech Platform</title>
+<link rel="stylesheet" href="shared.css">
+<link rel="stylesheet" href="index.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a href="index.html" class="nav-logo">
+    <div class="nav-logo-icon">🌾</div>
+    FARMLINK
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html" class="active">Home</a></li>
+    <li><a href="weather.html">Weather & Prices</a></li>
+    <li><a href="chatbot.html">AI Assistant</a></li>
+    <li><a href="nearby.html">Find Nearby</a></li>
+    <li><a href="resources.html">Resources</a></li>
+  </ul>
+  <button class="nav-cta" onclick="location.href='chatbot.html'">LAUNCH AI →</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg-grid"></div>
+  <div class="hero-glow-1"></div>
+  <div class="hero-glow-2"></div>
+  <div class="hero-content">
+    <div class="page-tag fade-up">
+      <span class="tag-dot"></span> AGRITECH PLATFORM v2.0
+    </div>
+    <h1 class="hero-title fade-up fade-up-d1">
+      THE FUTURE OF<br>
+      <span class="accent">SMART FARMING</span><br>
+      IS HERE
+    </h1>
+    <p class="hero-sub fade-up fade-up-d2">
+      FarmLink bridges traditional farming with cutting-edge technology — real-time weather intelligence, live market data, AI assistance, and location-based services. All in one platform.
+    </p>
+    <div class="hero-btns fade-up fade-up-d3">
+      <a href="chatbot.html" class="btn btn-neon">ASK AI ASSISTANT →</a>
+      <a href="weather.html" class="btn btn-outline">VIEW DASHBOARD</a>
+    </div>
+    <div class="hero-stats fade-up fade-up-d4">
+      <div class="h-stat"><span class="h-stat-val">50K+</span><span class="h-stat-lbl">Farmers</span></div>
+      <div class="h-stat-div"></div>
+      <div class="h-stat"><span class="h-stat-val">200+</span><span class="h-stat-lbl">Villages</span></div>
+      <div class="h-stat-div"></div>
+      <div class="h-stat"><span class="h-stat-val">1500+</span><span class="h-stat-lbl">Markets</span></div>
+      <div class="h-stat-div"></div>
+      <div class="h-stat"><span class="h-stat-val">24/7</span><span class="h-stat-lbl">AI Support</span></div>
+    </div>
+  </div>
+  <div class="hero-visual fade-up fade-up-d2">
+    <div class="terminal-card">
+      <div class="terminal-bar">
+        <span class="t-dot red"></span>
+        <span class="t-dot amber"></span>
+        <span class="t-dot green"></span>
+        <span class="t-title">farmlink_status.sh</span>
+      </div>
+      <div class="terminal-body" id="terminalBody">
+        <div class="t-line"><span class="t-prompt">$</span> <span class="t-cmd">farmlink --status</span></div>
+      </div>
+    </div>
+    <div class="hero-data-strip">
+      <div class="hds-item"><span class="hds-val" id="hds1">28°C</span><span class="hds-lbl">TEMP</span></div>
+      <div class="hds-item"><span class="hds-val" id="hds2">↑ 4.2%</span><span class="hds-lbl">WHEAT</span></div>
+      <div class="hds-item"><span class="hds-val" id="hds3">74%</span><span class="hds-lbl">HUMID</span></div>
+      <div class="hds-item"><span class="hds-val">LIVE</span><span class="hds-lbl blinking">●</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker-track" id="tickerTrack"></div>
+</div>
+
+<!-- FEATURES -->
+<section class="section" id="features">
+  <div class="section-hdr">
+    <h2>PLATFORM FEATURES</h2>
+    <div class="section-hdr-line"></div>
+    <span class="section-hdr-tag">// 06 MODULES</span>
+  </div>
+  <div class="features-grid" id="featuresGrid"></div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="section section-alt" id="how">
+  <div class="section-hdr">
+    <h2>HOW IT WORKS</h2>
+    <div class="section-hdr-line"></div>
+    <span class="section-hdr-tag">// 04 STEPS</span>
+  </div>
+  <div class="steps-track">
+    <div class="steps-line"></div>
+    <div class="steps-row" id="stepsRow"></div>
+  </div>
+</section>
+
+<!-- METRICS -->
+<section class="section section-metrics">
+  <div class="metrics-grid" id="metricsGrid"></div>
+</section>
+
+<!-- PAGES SHOWCASE -->
+<section class="section" id="pages">
+  <div class="section-hdr">
+    <h2>EXPLORE PAGES</h2>
+    <div class="section-hdr-line"></div>
+  </div>
+  <div class="pages-grid" id="pagesGrid"></div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="section section-alt" id="testimonials">
+  <div class="section-hdr">
+    <h2>FIELD REPORTS</h2>
+    <div class="section-hdr-line"></div>
+    <span class="section-hdr-tag">// FARMER FEEDBACK</span>
+  </div>
+  <div class="testi-grid" id="testiGrid"></div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="cta-bg-grid"></div>
+  <div class="cta-glow"></div>
+  <div class="cta-content">
+    <div class="page-tag" style="justify-content:center;">
+      <span class="tag-dot"></span> GET STARTED FREE
+    </div>
+    <h2 class="cta-title">READY TO FARM<br><span class="accent">SMARTER?</span></h2>
+    <p>Join thousands of farmers already using FarmLink to maximize yield, minimize cost, and sell at the right price.</p>
+    <div class="cta-btns">
+      <a href="chatbot.html" class="btn btn-neon" style="font-size:1rem;padding:14px 32px;">LAUNCH PLATFORM →</a>
+      <a href="resources.html" class="btn btn-outline" style="font-size:1rem;padding:14px 32px;">VIEW RESOURCES</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="footer-logo">🌾 FARMLINK</div>
+      <p>Bridging traditional agriculture with modern technology. Empowering every farmer with data-driven tools.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Platform</h4>
+      <ul>
+        <li><a href="weather.html">Weather & Prices</a></li>
+        <li><a href="chatbot.html">AI Assistant</a></li>
+        <li><a href="nearby.html">Find Nearby</a></li>
+        <li><a href="resources.html">Resources</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Mission</a></li>
+        <li><a href="#">Partners</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Legal</h4>
+      <ul>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms of Use</a></li>
+        <li><a href="#">Data Security</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 FARMLINK INITIATIVE. ALL RIGHTS RESERVED.</span>
+    <span style="color:var(--neon);">BUILT FOR FARMERS EVERYWHERE 🌾</span>
+  </div>
+</footer>
+
+<script src="index.js"></script>
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Resources — FarmLink</title>
+<link rel="stylesheet" href="shared.css">
+<link rel="stylesheet" href="resources.css">
+</head>
+<body>
+<nav class="nav">
+  <a href="index.html" class="nav-logo"><div class="nav-logo-icon">🌾</div>FARMLINK</a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="weather.html">Weather & Prices</a></li>
+    <li><a href="chatbot.html">AI Assistant</a></li>
+    <li><a href="nearby.html">Find Nearby</a></li>
+    <li><a href="resources.html" class="active">Resources</a></li>
+  </ul>
+  <button class="nav-cta" onclick="location.href='chatbot.html'">LAUNCH AI →</button>
+</nav>
+
+<div class="page-hero">
+  <div class="page-hero-bg"></div><div class="grid-overlay"></div>
+  <div class="page-hero-content">
+    <div class="page-tag"><span class="tag-dot"></span> MODULE 04 // KNOWLEDGE BASE</div>
+    <h1>KNOWLEDGE <span class="accent">HUB</span></h1>
+    <p>Guides, videos, crop calendars, expert connect — a complete intelligence library for modern, data-driven farming.</p>
+    <div style="display:flex;gap:12px;margin-top:24px;flex-wrap:wrap;">
+      <input class="input" id="heroSearch" placeholder="Search topics, crops, techniques..." style="max-width:360px;" oninput="searchArticles(this.value)">
+      <button class="btn btn-neon" onclick="searchArticles(document.getElementById('heroSearch').value)">SEARCH →</button>
+    </div>
+    <div class="hero-tags" id="heroTags"></div>
+  </div>
+</div>
+
+<div class="res-body">
+
+  <!-- FEATURED -->
+  <div class="section-hdr"><h2>FEATURED</h2><div class="section-hdr-line"></div><span class="section-hdr-tag">// EDITOR PICKS</span></div>
+  <div class="featured-grid">
+    <div class="feat-main card" onclick="location.href='chatbot.html'">
+      <div class="feat-main-thumb">🌾</div>
+      <div class="feat-main-body">
+        <div class="badge badge-green" style="margin-bottom:12px;">SUSTAINABLE FARMING</div>
+        <h2 class="feat-title">Complete Guide to Sustainable Paddy Cultivation</h2>
+        <p class="feat-desc">Reduce input costs by 30% while boosting yields using natural methods, smart water management, and integrated nutrient management proven across South India.</p>
+        <div class="feat-meta">
+          <span>Dr. Ravi Kumar</span>
+          <span>·</span><span>8 min read</span>
+          <span>·</span><span>Mar 2026</span>
+        </div>
+      </div>
+    </div>
+    <div class="feat-side">
+      <div id="featSide"></div>
+    </div>
+  </div>
+
+  <!-- CATEGORIES -->
+  <div class="section-hdr"><h2>BROWSE BY TOPIC</h2><div class="section-hdr-line"></div></div>
+  <div class="cat-row" id="catRow"></div>
+
+  <!-- ARTICLES -->
+  <div class="section-hdr"><h2>LATEST GUIDES</h2><div class="section-hdr-line"></div><a href="#" class="section-hdr-tag" style="color:var(--neon);text-decoration:none;">VIEW ALL →</a></div>
+  <div class="article-grid" id="articleGrid"></div>
+
+  <!-- VIDEOS -->
+  <div class="section-hdr"><h2>VIDEO TUTORIALS</h2><div class="section-hdr-line"></div></div>
+  <div class="video-grid" id="videoGrid"></div>
+
+  <!-- CROP CALENDAR -->
+  <div class="section-hdr"><h2>CROP CALENDAR</h2><div class="section-hdr-line"></div><span class="section-hdr-tag">// SOUTH INDIA</span></div>
+  <div class="card cal-card">
+    <div class="cal-scroll">
+      <table class="cal-table">
+        <thead><tr><th>CROP</th><th>JAN</th><th>FEB</th><th>MAR</th><th>APR</th><th>MAY</th><th>JUN</th><th>JUL</th><th>AUG</th><th>SEP</th><th>OCT</th><th>NOV</th><th>DEC</th></tr></thead>
+        <tbody id="calBody"></tbody>
+      </table>
+    </div>
+    <div class="cal-legend">
+      <div class="cal-leg-item"><div class="cal-dot" style="background:var(--neon)"></div><span>SOW</span></div>
+      <div class="cal-leg-item"><div class="cal-dot" style="background:var(--teal)"></div><span>GROW</span></div>
+      <div class="cal-leg-item"><div class="cal-dot" style="background:var(--amber)"></div><span>HARVEST</span></div>
+    </div>
+  </div>
+
+  <!-- EXPERTS -->
+  <div class="section-hdr"><h2>EXPERT CONNECT</h2><div class="section-hdr-line"></div></div>
+  <div class="expert-grid" id="expertGrid"></div>
+
+</div>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand"><div class="footer-logo">🌾 FARMLINK</div><p>Agricultural knowledge, always accessible.</p></div>
+    <div class="footer-col"><h4>Navigate</h4><ul>
+      <li><a href="index.html">Home</a></li><li><a href="chatbot.html">AI Assistant</a></li>
+      <li><a href="nearby.html">Find Nearby</a></li><li><a href="weather.html">Weather</a></li>
+    </ul></div>
+  </div>
+  <div class="footer-bottom"><span>© 2026 FARMLINK INITIATIVE</span></div>
+</footer>
+
+<script src="resources.js"></script>
+</body>
+</html>

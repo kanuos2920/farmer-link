@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Assistant — FarmLink</title>
+<link rel="stylesheet" href="shared.css">
+<link rel="stylesheet" href="chatbot.css">
+</head>
+<body>
+<nav class="nav">
+  <a href="index.html" class="nav-logo"><div class="nav-logo-icon">🌾</div>FARMLINK</a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="weather.html">Weather & Prices</a></li>
+    <li><a href="chatbot.html" class="active">AI Assistant</a></li>
+    <li><a href="nearby.html">Find Nearby</a></li>
+    <li><a href="resources.html">Resources</a></li>
+  </ul>
+  <select class="select nav-lang" id="langSelect">
+    <option value="en">🇬🇧 EN</option>
+    <option value="hi">🇮🇳 HI</option>
+    <option value="ta">🌴 TA</option>
+    <option value="sw">🌍 SW</option>
+  </select>
+</nav>
+
+<div class="chat-layout">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sb-header">
+      <div class="sb-bot-icon">🌾</div>
+      <div>
+        <div class="sb-bot-name">FARMLINK AI</div>
+        <div class="sb-status"><span class="sb-dot"></span> ONLINE — READY</div>
+      </div>
+    </div>
+
+    <div class="sb-section-lbl">// QUICK TOPICS</div>
+    <div class="sb-topics" id="sbTopics"></div>
+
+    <div class="sb-divider"></div>
+    <div class="sb-section-lbl">// SYSTEM STATS</div>
+    <div class="sb-stats">
+      <div class="sb-stat"><span class="sb-stat-val">24/7</span><span class="sb-stat-lbl">AVAILABLE</span></div>
+      <div class="sb-stat"><span class="sb-stat-val">12+</span><span class="sb-stat-lbl">LANGUAGES</span></div>
+      <div class="sb-stat"><span class="sb-stat-val">500K</span><span class="sb-stat-lbl">QUERIES</span></div>
+      <div class="sb-stat"><span class="sb-stat-val">98%</span><span class="sb-stat-lbl">ACCURACY</span></div>
+    </div>
+  </aside>
+
+  <!-- MAIN CHAT -->
+  <main class="chat-main">
+    <div class="chat-topbar">
+      <div class="ctb-left">
+        <div class="ctb-icon">🤖</div>
+        <div>
+          <div class="ctb-title">FARMLINK AI ASSISTANT</div>
+          <div class="ctb-sub"><span class="ctb-dot"></span> Processing capabilities active</div>
+        </div>
+      </div>
+      <div class="ctb-actions">
+        <button class="btn btn-ghost" style="font-size:.78rem;padding:6px 14px;" onclick="clearChat()">CLEAR</button>
+      </div>
+    </div>
+
+    <div class="messages" id="messages"></div>
+
+    <div class="chips-row" id="chipsRow">
+      <button class="chip" onclick="ask('What crops should I plant this season?')">SEASONAL CROPS</button>
+      <button class="chip" onclick="ask('How to control pests organically?')">PEST CONTROL</button>
+      <button class="chip" onclick="ask('Best irrigation method for tomatoes')">IRRIGATION</button>
+      <button class="chip" onclick="ask('Current wheat market price outlook')">MARKET PRICES</button>
+    </div>
+
+    <div class="chat-input-area">
+      <div class="input-row">
+        <textarea class="chat-textarea" id="chatInput"
+          placeholder="Ask anything about farming — crops, pests, market, soil, schemes..."
+          rows="1"
+          onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendMsg();}"
+          oninput="this.style.height='auto';this.style.height=this.scrollHeight+'px'"></textarea>
+        <button class="send-btn" onclick="sendMsg()">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+        </button>
+      </div>
+      <div class="input-meta">
+        <span>↵ Send · Shift+↵ New line</span>
+        <span>Powered by FarmLink AI Engine</span>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script src="chatbot.js"></script>
+</body>
+</html>

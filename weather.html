@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Weather & Prices — FarmLink</title>
+<link rel="stylesheet" href="shared.css">
+<link rel="stylesheet" href="weather.css">
+</head>
+<body>
+<nav class="nav">
+  <a href="index.html" class="nav-logo"><div class="nav-logo-icon">🌾</div>FARMLINK</a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="weather.html" class="active">Weather & Prices</a></li>
+    <li><a href="chatbot.html">AI Assistant</a></li>
+    <li><a href="nearby.html">Find Nearby</a></li>
+    <li><a href="resources.html">Resources</a></li>
+  </ul>
+  <button class="nav-cta" onclick="location.href='chatbot.html'">LAUNCH AI →</button>
+</nav>
+
+<div class="page-hero">
+  <div class="page-hero-bg"></div>
+  <div class="grid-overlay"></div>
+  <div class="page-hero-content">
+    <div class="page-tag"><span class="tag-dot"></span> MODULE 01 // WEATHER & MARKET INTELLIGENCE</div>
+    <h1>WEATHER &amp; <span class="accent">MARKET</span> DASHBOARD</h1>
+    <p>Real-time weather intelligence and live crop market data — everything you need to plan your farm day and sell at the optimal price.</p>
+  </div>
+</div>
+
+<div class="dash-body">
+
+  <!-- ROW 1: Current weather + alerts -->
+  <div class="dash-row">
+    <div class="weather-now card">
+      <div class="card-label">CURRENT CONDITIONS</div>
+      <div class="wn-main">
+        <div class="wn-icon" id="wIcon">⛅</div>
+        <div class="wn-data">
+          <div class="wn-temp" id="wTemp">--°C</div>
+          <div class="wn-desc" id="wDesc">Loading...</div>
+          <div class="wn-loc" id="wLoc"><span class="loc-dot"></span> Detecting location...</div>
+        </div>
+      </div>
+      <div class="wn-stats">
+        <div class="wn-stat"><span class="ws-val" id="wsHumid">--</span><span class="ws-lbl">HUMIDITY</span></div>
+        <div class="wn-stat"><span class="ws-val" id="wsWind">--</span><span class="ws-lbl">WIND km/h</span></div>
+        <div class="wn-stat"><span class="ws-val" id="wsRain">--</span><span class="ws-lbl">RAIN mm</span></div>
+        <div class="wn-stat"><span class="ws-val" id="wsUV">--</span><span class="ws-lbl">UV INDEX</span></div>
+      </div>
+    </div>
+
+    <div class="alerts-panel card">
+      <div class="card-label">FARM ALERTS</div>
+      <div class="alerts-list" id="alertsList"></div>
+    </div>
+  </div>
+
+  <!-- ROW 2: Forecast -->
+  <div class="card">
+    <div class="card-label">7-DAY FORECAST</div>
+    <div class="forecast-row" id="forecastRow"></div>
+  </div>
+
+  <!-- ROW 3: Hourly -->
+  <div class="card">
+    <div class="card-label">HOURLY — TODAY</div>
+    <div class="hourly-scroll" id="hourlyRow"></div>
+  </div>
+
+  <!-- MARKET DIVIDER -->
+  <div class="mkt-divider">
+    <div class="mkt-div-line"></div>
+    <div class="mkt-div-text">LIVE MARKET DATA</div>
+    <div class="mkt-div-line"></div>
+  </div>
+
+  <!-- ROW 4: Market table + chart -->
+  <div class="dash-row">
+    <div class="market-panel card">
+      <div class="card-label">CROP PRICES — LIVE</div>
+      <div class="mkt-controls">
+        <div class="mkt-tabs" id="mktTabs"></div>
+        <input class="input" id="mktSearch" style="width:200px;" placeholder="Search crop..." oninput="searchCrops(this.value)">
+      </div>
+      <table class="mkt-table" id="mktTable">
+        <thead><tr>
+          <th>CROP</th><th>PRICE ₹/QTL</th><th>CHANGE</th><th>TREND</th><th>SIGNAL</th>
+        </tr></thead>
+        <tbody id="mktBody"></tbody>
+      </table>
+    </div>
+
+    <div class="chart-panel">
+      <div class="card" style="margin-bottom:16px;">
+        <div class="card-label">WHEAT — 7-DAY PRICE</div>
+        <div class="bar-chart" id="barChart"></div>
+        <div class="chart-meta">Avg ₹2,340/Qtl · Source: APMC Data Feed</div>
+      </div>
+      <div class="card">
+        <div class="card-label">SELL SIGNALS</div>
+        <div id="sellSignals"></div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand"><div class="footer-logo">🌾 FARMLINK</div><p>Real-time agricultural intelligence for modern farmers.</p></div>
+    <div class="footer-col"><h4>Navigate</h4><ul>
+      <li><a href="index.html">Home</a></li><li><a href="chatbot.html">AI Assistant</a></li>
+      <li><a href="nearby.html">Find Nearby</a></li><li><a href="resources.html">Resources</a></li>
+    </ul></div>
+  </div>
+  <div class="footer-bottom"><span>© 2026 FARMLINK INITIATIVE</span><span style="color:var(--neon)">WEATHER DATA UPDATES EVERY HOUR</span></div>
+</footer>
+
+<script src="weather.js"></script>
+</body>
+</html>
